@@ -25,6 +25,9 @@ const AdminAddSadhuMedical = ({ onPublish, sadhuData }) => {
             setSamudayName(sadhuData.samuday_name || "");
             setEntryDate(sadhuData.entry_date || "");
             setContactNumber(sadhuData.contact_number || "");
+            setFormImages(sadhuData.form_images || []);
+            setReportImages(sadhuData.report_images || []);
+            setPrescriptionImages(sadhuData.prescription_images || []);
         }
     }, [sadhuData]);
 
@@ -71,10 +74,6 @@ const AdminAddSadhuMedical = ({ onPublish, sadhuData }) => {
         setLoading(true);
 
         try {
-            if (formImages.length === 0) return alert("Please upload at least one Form image.");
-            if (reportImages.length === 0) return alert("Please upload at least one Report image.");
-            if (prescriptionImages.length === 0) return alert("Please upload at least one Prescription image.");
-
             const formUrls = await uploadFiles(formImages, 'forms');
             const reportUrls = await uploadFiles(reportImages, 'reports');
             const prescriptionUrls = await uploadFiles(prescriptionImages, 'prescriptions');
