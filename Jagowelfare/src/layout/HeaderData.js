@@ -24,6 +24,11 @@ export const HeaderData = [
     link: "/volunteer",
   },
   {
+    menu: "Donate",
+    link: "https://donate.jainyouthfoundation.com",
+    target: "_blank",
+  },
+  {
     menu: "Contact",
     link: "/contact",
   },

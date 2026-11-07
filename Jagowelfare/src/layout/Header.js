@@ -71,42 +71,64 @@ const Header = () => {
 
                                 <div className={`collapse navbar-collapse ${isMenuOpen ? 'show' : ''}`} id="navbarSupportedContent">
                                     <ul className="navbar-nav mx-auto mb-2 mb-lg-0 text-center">
-                                        {HeaderData.map((data, index) => (
-                                            <li className="nav-item dropdown px-lg-2" key={index}>
-                                                <Link
-                                                    to={data.link}
-                                                    className={`nav-link ${data.submenu ? 'dropdown-toggle' : ''}`}
-                                                    onClick={() => !data.submenu && setIsMenuOpen(false)}
-                                                    style={{ 
-                                                        fontWeight: "600", 
-                                                        fontSize: "17px", 
-                                                        color: "var(--black-color) !important",
-                                                        textTransform: "uppercase",
-                                                        letterSpacing: "0.8px"
-                                                    }}
-                                                >
-                                                    {data.menu}
-                                                </Link>
-                                                {data.submenu && (
-                                                    <ul className="dropdown-menu border-0 shadow-lg mt-0">
-                                                        {data.subMenuitem
-                                                            .filter(sub => sub.subItem !== "Scanner")
-                                                            .map((data1, index1) => (
-                                                                <li key={index1}>
-                                                                    <Link
-                                                                        to={data1.linkL}
-                                                                        className="dropdown-item py-2 px-4"
-                                                                        onClick={() => setIsMenuOpen(false)}
-                                                                        style={{ fontWeight: "500", fontSize: "14px" }}
-                                                                    >
-                                                                        {data1.subItem}
-                                                                    </Link>
-                                                                </li>
-                                                            ))}
-                                                    </ul>
-                                                )}
-                                            </li>
-                                        ))}
+                                        {HeaderData.map((data, index) => {
+                                            const isExternal = Boolean(data.target || data.link?.startsWith("http"));
+                                            return (
+                                                <li className="nav-item dropdown px-lg-2" key={index}>
+                                                    {isExternal ? (
+                                                        <a
+                                                            href={data.link}
+                                                            target={data.target || "_blank"}
+                                                            rel="noopener noreferrer"
+                                                            className={`nav-link ${data.submenu ? 'dropdown-toggle' : ''}`}
+                                                            onClick={() => !data.submenu && setIsMenuOpen(false)}
+                                                            style={{ 
+                                                                fontWeight: "600", 
+                                                                fontSize: "17px", 
+                                                                color: "var(--black-color) !important",
+                                                                textTransform: "uppercase",
+                                                                letterSpacing: "0.8px"
+                                                            }}
+                                                        >
+                                                            {data.menu}
+                                                        </a>
+                                                    ) : (
+                                                        <Link
+                                                            to={data.link}
+                                                            className={`nav-link ${data.submenu ? 'dropdown-toggle' : ''}`}
+                                                            onClick={() => !data.submenu && setIsMenuOpen(false)}
+                                                            style={{ 
+                                                                fontWeight: "600", 
+                                                                fontSize: "17px", 
+                                                                color: "var(--black-color) !important",
+                                                                textTransform: "uppercase",
+                                                                letterSpacing: "0.8px"
+                                                            }}
+                                                        >
+                                                            {data.menu}
+                                                        </Link>
+                                                    )}
+                                                    {data.submenu && (
+                                                        <ul className="dropdown-menu border-0 shadow-lg mt-0">
+                                                            {data.subMenuitem
+                                                                .filter(sub => sub.subItem !== "Scanner")
+                                                                .map((data1, index1) => (
+                                                                    <li key={index1}>
+                                                                        <Link
+                                                                            to={data1.linkL}
+                                                                            className="dropdown-item py-2 px-4"
+                                                                            onClick={() => setIsMenuOpen(false)}
+                                                                            style={{ fontWeight: "500", fontSize: "14px" }}
+                                                                        >
+                                                                            {data1.subItem}
+                                                                        </Link>
+                                                                    </li>
+                                                                ))}
+                                                        </ul>
+                                                    )}
+                                                </li>
+                                            );
+                                        })}
                                     </ul>
                                 </div>
                             </div>
