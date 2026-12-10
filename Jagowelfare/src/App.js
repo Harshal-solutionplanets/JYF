@@ -45,11 +45,16 @@ import QRScannerPage from "./page/QRScannerPage";
 import AdminViewRegistrations from "./page/admin/AdminViewRegistrations";
 import AdminViewGallery from "./page/admin/AdminViewGallery";
 import AdminSadhuDetailStandalone from "./page/admin/AdminSadhuDetailStandalone";
+import VirtualMemberPortal from "./page/VirtualMemberPortal";
+import CompanyPartnerPortal from "./page/CompanyPartnerPortal";
 import ScrollToTop from "./utils/ScrollToTop";
 
 const App = () => {
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith('/admin');
+  const isAdminRoute =
+    location.pathname.startsWith('/admin') ||
+    location.pathname.startsWith('/virtual-member') ||
+    location.pathname.startsWith('/company-portal');
 
   return (
     <>
@@ -144,6 +149,8 @@ const App = () => {
         <Route path="/humanitarian-services" element={<HumanitarianServicesPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/volunteer" element={<VolunteerPage />} />
+        <Route path="/virtual-member" element={<VirtualMemberPortal />} />
+        <Route path="/company-portal" element={<CompanyPartnerPortal />} />
         <Route path="*" element={<Error />} />
       </Routes>
       {!isAdminRoute && (

@@ -24,6 +24,10 @@ import AdminViewTestimonials from "./AdminViewTestimonials";
 import { useAuth } from "../../auth/AuthProvider";
 import AdminAddSadhuMedical from "./AdminAddSadhuMedical";
 import AdminViewSadhuMedical from "./AdminViewSadhuMedical";
+import AdminVMAddCompany from "./AdminVMAddCompany";
+import AdminVMAddMember from "./AdminVMAddMember";
+import AdminVMCredentials from "./AdminVMCredentials";
+import AdminVMUsageLogs from "./AdminVMUsageLogs";
 
 const DashboardOverview = () => {
   return (
@@ -362,7 +366,11 @@ const AdminDashboardPage = () => {
         "qr_scanner": "QR Entry Scanner",
         "add_sadhu": "Add Sadhu / Sadhviji Details",
         "view_sadhu": "View Sadhu / Sadhviji Details",
-        "edit_sadhu": "Edit Sadhu / Sadhviji Details"
+        "edit_sadhu": "Edit Sadhu / Sadhviji Details",
+        "vm_companies": "Virtual Member - Companies & Offers",
+        "vm_members": "Virtual Member - Add & Manage Members",
+        "vm_credentials": "Virtual Member - Company & User ID/Pass",
+        "vm_usage_logs": "Virtual Member - Usage Logs & Reports"
     };
     return titles[activeView] || activeView.replace("_", " ").toUpperCase();
   };
@@ -407,6 +415,10 @@ const AdminDashboardPage = () => {
       case "add_sadhu": return <AdminAddSadhuMedical onPublish={() => setActiveView("dashboard")} />;
       case "edit_sadhu": return <AdminAddSadhuMedical sadhuData={editingSadhu} onPublish={() => { setEditingSadhu(null); setActiveView("view_sadhu"); }} />;
       case "view_sadhu": return <AdminViewSadhuMedical onEdit={handleEditSadhu} />;
+      case "vm_companies": return <AdminVMAddCompany />;
+      case "vm_members": return <AdminVMAddMember />;
+      case "vm_credentials": return <AdminVMCredentials />;
+      case "vm_usage_logs": return <AdminVMUsageLogs />;
       default:
         return <DashboardOverview />;
     }
@@ -493,6 +505,17 @@ const AdminDashboardPage = () => {
       subs: [
         { label: "Add Details", view: "add_sadhu" },
         { label: "View Details List", view: "view_sadhu" }
+      ]
+    },
+    {
+      title: "Virtual Member", icon: "fas fa-id-card", key: "virtual_member",
+      subs: [
+        { label: "Add Company & Offer", view: "vm_companies" },
+        { label: "Add Member", view: "vm_members" },
+        { label: "Company & User ID/Pass", view: "vm_credentials" },
+        { label: "Usage Logs & Filter", view: "vm_usage_logs" },
+        { label: "Open Member Portal ↗", external: true, path: "/virtual-member" },
+        { label: "Open Company Portal ↗", external: true, path: "/company-portal" }
       ]
     },
     { title: "Dashboard Updates", icon: "fas fa-edit", key: "dashboard_updates", view: "dashboard_updates" },
